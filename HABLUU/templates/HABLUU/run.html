@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Run Hablu, Run!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+        header {
+            background-color: #1abc9c;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 2.5rem;
+        }
+        .content {
+            text-align: center;
+            margin: 40px 20px;
+        }
+        .content p {
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+        .motivational {
+            background-color: #f39c12;
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 1.3rem;
+            border-radius: 8px;
+        }
+        table {
+            width: 80%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #1abc9c;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #ecf0f1;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Run Hablu, Run!</h1>
+    </header>
+
+    <div class="content">
+        <p>Hablu is preparing for an upcoming marathon but needs some motivation and details about nearby events to keep him on track!</p>
+        <p>Here's some information about the marathon events and the top participants from the provided API endpoint:</p>
+        <button onclick="fetchMarathonData()">Fetch Marathon Data</button>
+    </div>
+
+    <!-- Motivational Line -->
+    <div class="motivational">
+        <p>"The journey of a thousand miles begins with a single step. Keep going, Hablu!"</p>
+    </div>
+
+    <!-- Table for Marathon Events -->
+    <div class="content">
+        <h2>Upcoming Marathon Events</h2>
+        <table id="marathon-table">
+            <thead>
+                <tr>
+                    <th>Event Name</th>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th>Top Participants</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Data will be dynamically added here -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="content">
+        <p>Remember, your current weakness is only a stepping stone to greater strength. Embrace every small victory along the way.</p>
+    </div>
+
+    <script>
+        // Simulate fetching data from the API
+        // JavaScript in run.html
+// JavaScript in run.html
+function fetchMarathonData() {
+    // Make an AJAX request to your Django backend endpoint to fetch marathon data
+    fetch('/get_marathon_data/')  // This now gets data from Django
+        .then(response => response.json())
+        .then(data => {
+            // Find the table body to populate the data
+            const tableBody = document.getElementById('marathon-table').getElementsByTagName('tbody')[0];
+            tableBody.innerHTML = '';  // Clear existing rows
+
+            // If there's no data, show an error message
+            if (!data || data.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="4">No data available</td></tr>';
+                return;
+            }
+
+            // Add new rows based on the API data
+            data.forEach(event => {
+                const row = tableBody.insertRow();
+
+                // Insert cells into each row
+                const cell1 = row.insertCell(0);
+                const cell2 = row.insertCell(1);
+                const cell3 = row.insertCell(2);
+                const cell4 = row.insertCell(3);
+
+                // Set cell content based on API data
+                cell1.innerHTML = event.eventName;
+                cell2.innerHTML = event.date;
+                cell3.innerHTML = event.location;
+                cell4.innerHTML = event.topParticipants;
+            });
+        })
+        .catch(error => {
+            console.error('Error fetching marathon data:', error);
+            alert('Failed to load marathon data.');
+        });
+}
+
+
+    </script>
+
+</body>
+</html>

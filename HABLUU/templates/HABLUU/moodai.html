@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hablu's AI Wellness Companion</title>
+    <link rel="stylesheet" href="{% static 'css/moodai.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" href="{% static 'favicon.ico' %}">
+
+</head>
+<body>
+    <div class="floating-bg"></div>
+    <div class="container"></div>
+
+    <!-- AI Assistant Widget -->
+    <div class="mood-history">
+        <h4>Recent Moods</h4>
+        <ul>
+            {% for mood in recent_moods %}
+                <li>{{ mood.timestamp|date:"M d, H:i" }} — {{ mood.mood }}</li>
+            {% empty %}
+                <li>No recent moods yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+    
+    <div class="ai-assistant">
+        <div class="ai-chatbot" id="ai-chatbot">
+            <div class="chat-header">
+                <i class="fas fa-robot"></i>
+                <h3>Wellness Companion</h3>
+                <div class="status"></div>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message ai-message">
+                    Hi Hablu! I'm here to check in on how you're feeling. Would you like to share your current mood?
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chat-input" placeholder="Type your message...">
+                <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <button class="ai-toggle pulse" id="ai-toggle">
+            <i class="fas fa-robot"></i>
+        </button>
+    </div>
+
+    <script>
+        const aiToggle = document.getElementById('ai-toggle');
+        const aiChatbot = document.getElementById('ai-chatbot');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+
+        aiToggle.addEventListener('click', () => {
+            aiChatbot.classList.toggle('visible');
+            aiToggle.classList.toggle('pulse');
+        });
+
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        function addMessage(text, sender) {
+            const div = document.createElement('div');
+            div.className = `message ${sender}-message`;
+            div.textContent = text;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            addMessage(text, 'user');
+            chatInput.value = '';
+
+            // Show typing animation (optional)
+            const typing = document.createElement('div');
+            typing.className = 'message ai-message typing';
+            typing.textContent = '...';
+            chatMessages.appendChild(typing);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Send data to backend
+            fetch("{% url 'process_mood_message' %}", {
+                method: 'POST',
+                headers: {
+                   'Content-Type': 'application/json',
+                   ' X-CSRFToken': '{{ csrf_token }}'
+                },
+            body: JSON.stringify({ message: text })
+            })
+
+
+            .then(response => response.json())
+            .then(data => {
+                typing.remove();
+                addMessage(data.reply, 'ai');
+            })
+            .catch(err => {
+                typing.remove();
+                addMessage("Oops! Something went wrong.", 'ai');
+            });
+        }
+    </script>
+</body>
+</html>

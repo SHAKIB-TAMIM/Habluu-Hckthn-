@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Development</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(45deg, #eff2f3, #e6e9ec);
+            color: #fff;
+        }
+        header {
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+        .content {
+            text-align: center;
+            margin: 30px;
+            font-size: 1.1rem;
+            color: #033674;
+            
+        }
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            color: #062a41;
+        }
+        th, td {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            font-size: 1rem;
+        }
+        th {
+            background: linear-gradient(45deg, #083cb4, #063e82);
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        button {
+            background-color: #ff4081;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        button:hover {
+            background-color: #ff1a6d;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Discover Your New Skills</h1>
+    </header>
+
+    <div class="content">
+        <p>Sokhina shared her admiration for individuals who excel at building applications, designing user interfaces, and engaging in public speaking.</p>
+        <p>Feeling inspired, Hablu is ready to start exploring new skills:</p>
+    </div>
+
+    <table>
+        <tr>
+            <th>New Skill</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>UI (User Interface) Design</td>
+            <td>Learn how to create visually appealing and user-friendly interfaces that provide great user experiences.</td>
+        </tr>
+        <tr>
+            <td>UX (User Experience) Design</td>
+            <td>Understand the user's journey and how to optimize interactions to ensure satisfaction and usability.</td>
+        </tr>
+        <tr>
+            <td>Flutter</td>
+            <td>Get hands-on with Flutter to create cross-platform apps that run on mobile, web, and desktop from one codebase.</td>
+        </tr>
+    </table>
+
+    <div class="content">
+        <p>Hablu is eager to unlock his potential by exploring these skills!</p>
+        <button onclick="alert('Time to start learning!')">Start Learning</button>
+    </div>
+
+</body>
+</html>

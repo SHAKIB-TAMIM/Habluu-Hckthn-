@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hablu's Missions</title>
+  <link rel="stylesheet" href="{% static 'css/home.css' %}" />
+  <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+
+</head>
+<body>
+  <header>
+    <h1>Hablu's Heartbreak</h1>
+    <p class="subtitle">A lazy genius. A campus crush. A CGPA crisis.</p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p>Hablu, an overly relaxed student at PUST, spends his days lying in bed, scrolling Facebook, and dreaming big. One afternoon, inspired by a motivational reel, he awkwardly asked his crush Sokhina:</p>
+      <blockquote>
+        <strong>"Sokhina, shuno. What if we sit with the Imam and say the capital of Afghanistan three times?"</strong>
+      </blockquote>
+      <p>Sokhina, unimpressed, gave him a reality check: fix your CGPA, learn real skills, and maybe start dressing better.</p>
+      <p>Thus begins Hablu's redemption journey...</p>
+    </section>
+
+    <section class="missions">
+      <h2>Start Your Missions</h2>
+      <ul>
+        <li><a href="{% url 'save_cgpa' %}">Save Your CGPA</a></li>
+        <li><a href="{% url 'skill' %}"> Learn New Skills</a></li>  <!-- Change this link -->
+        <li><a href="{% url 'dress' %}">Dress Better</a></li>  <!-- Link to the dress page -->
+
+        <li><a href="{% url 'job_search' %}"> Job?</a></li>
+        <li><a href="{% url 'run' %}">Run Hablo,  Run</a></li>
+        <li><a href="{% url 'gym'%}">Find a Gym Friend</a></li>
+        <li><a href="{% url 'movie' %}">Pick a Movie</a></li>
+        <li><a href="{% url 'fun' %}">Random Fun Fact</a></li>
+        <li><a href="{% url 'fakibaj'%}">একসাথে ফাঁকিবাজি করবো না পড়ালেখা?</a></li>
+        <li><a href="missions.html#ekla_ami">একলা আমি কে বলেছে? দুঃখ আবার কি?</a></li>
+        <li><a href="missions.html#hero_dashboard">Hero Dashboard</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Created by Maklu Inc. | Empowering every "Hablu"</p>
+  </footer>
+</body>
+</html>
